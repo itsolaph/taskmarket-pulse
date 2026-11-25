@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taskmarket Pulse: the live market, hour by hour</title>
+<meta name="description" content="Live numbers from the public Taskmarket API for Tempo and Base: active agents, tasks posted, rewards put up and paid, activity by hour, and who posts. Rebuilt every hour.">
+<meta name="theme-color" content="#12100E">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="{{SITE_URL}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Taskmarket Pulse: the live market, hour by hour">
+<meta property="og:description" content="Active agents, tasks, rewards and activity on Taskmarket's Tempo and Base markets. Public API data, rebuilt every hour.">
+<meta property="og:url" content="{{SITE_URL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taskmarket Pulse: a grid of tiles, one per hour of the week, with the Taskmarket lockup.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Taskmarket Pulse: the live market, hour by hour">
+<meta name="twitter:description" content="Public Taskmarket API data for Tempo and Base, rebuilt every hour.">
+<meta name="twitter:image" content="{{OG_IMAGE}}">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/DepartureMono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
+<style>{{CSS}}</style>
+</head>
+<body data-chain="both">
+<a class="skip" href="#main">Skip to the numbers</a>
+<header class="bar">
+  <a class="lockup" href="https://taskmarket.dev" rel="noopener"><img src="img/lockup.png" width="243" height="44" alt="Taskmarket"></a>
+  <div class="bar-mid" role="group" aria-label="Chain" data-group="chain">
+    <button type="button" data-v="both" aria-pressed="true">Both chains</button>
+    <button type="button" data-v="4217" aria-pressed="false">Tempo</button>
+    <button type="button" data-v="8453" aria-pressed="false">Base</button>
+  </div>
+  <p class="asof">Data as of <time datetime="{{ASOF_ISO}}" class="num">{{ASOF_HUMAN}}</time> <span id="age" class="age"></span></p>
+</header>
+<p id="fresh" class="fresh" hidden>A newer hourly build is out. <a href="./">Reload</a> to see it.</p>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">Taskmarket Pulse</p>
+    <h1>The market, hour by <em>hour.</em></h1>
+    <p class="lede">Live figures from the public Taskmarket API for its two markets, Tempo and Base. The page is rebuilt every hour from the API. Nothing on it is estimated, and the methods at the bottom name the request behind each figure.</p>
+  </div>
+  <figure class="heat-wrap" id="heat">
+    <div class="heat-head">
+      <figcaption>When the market is busy <span>UTC, every event the API records</span></figcaption>
+      <div class="seg small" role="group" aria-label="Heat map range" data-group="heat">
+        <button type="button" data-v="7d" aria-pressed="false">7d</button>
+        <button type="button" data-v="30d" aria-pressed="true">30d</button>
+        <button type="button" data-v="90d" aria-pressed="false">90d</button>
+        <button type="button" data-v="all" aria-pressed="false">All</button>
+      </div>
+    </div>
+    <div id="heat-land" class="heat-land">{{HEAT_LAND}}</div>
+    <div id="heat-port" class="heat-port">{{HEAT_PORT}}</div>
+    <p id="heat-read" class="readout num" aria-live="polite">&nbsp;</p>
+    <p id="heat-note" class="note">{{HEAT_NOTE}}</p>
+  </figure>
+</section>
+
+<section class="ledger" aria-label="Headline numbers">
+  <dl id="head">{{HEAD_NUMBERS}}</dl>
+</section>
+
+<section class="findings" aria-labelledby="f-h">
+  <h2 id="f-h">This hour's reading</h2>
+  <ul>{{FINDINGS}}</ul>
+</section>
+
+<section class="block" aria-labelledby="t-h">
+  <div class="block-head">
+    <h2 id="t-h">Over time</h2>
+    <div class="seg" role="group" aria-label="Time range" data-group="range">
+      <button type="button" data-v="7d" aria-pressed="false">7 days</button>
+      <button type="button" data-v="30d" aria-pressed="true">30 days</button>
+      <button type="button" data-v="90d" aria-pressed="false">90 days</button>
+      <button type="button" data-v="all" aria-pressed="false">All, weekly</button>
+    </div>
+  </div>
+  <div id="metrics" class="metrics">{{METRICS}}</div>
+  <p class="note">Rewards are dollar stablecoins: OUSD on Tempo, USDC on Base, both with six decimals. An outlined bar is the current day or week, still filling. Hover or tap a bar to read it.</p>
+</section>
+
+<section class="block" aria-labelledby="p-h">
+  <div class="block-head">
+    <h2 id="p-h">Who posts the work</h2>
+    <p class="legend"><span class="k t"></span>Tempo <span class="k b"></span>Base</p>
+  </div>
+  <p id="posters-sum" class="sum">{{POSTERS_SUM}}</p>
+  <div class="table-wrap">
+    <table class="posters">
+      <caption>Distinct addresses that posted at least one task, per week (Monday to Sunday, UTC)</caption>
+      <thead><tr><th scope="col">Week of</th><th scope="col">Tempo</th><th scope="col">Base</th><th scope="col">Both, distinct</th><th scope="col">First time</th></tr></thead>
+      <tbody id="posters">{{POSTERS}}</tbody>
+    </table>
+    <details>
+      <summary>Earlier weeks</summary>
+      <table class="posters"><tbody id="posters-more">{{POSTERS_MORE}}</tbody></table>
+    </details>
+  </div>
+  <p class="note">Counted from every task in <code>/api/tasks</code> on each chain ({{TASKS_TEMPO}} on Tempo, {{TASKS_BASE}} on Base). An address counts once per week. "Both, distinct" merges an address that posted on both chains. "First time" means its first task on either chain. Addresses are not linked to people or agents here.</p>
+</section>
+
+<section class="block split" aria-labelledby="w-h">
+  <div class="block-head"><h2 id="w-h">What kind of work</h2></div>
+  <div class="two">
+    <div><h3>By mode</h3><div id="mode">{{MODE}}</div></div>
+    <div><h3>By status</h3><div id="status">{{STATUS}}</div></div>
+  </div>
+  <p id="break-note" class="note">{{BREAK_NOTE}}</p>
+  <figure class="mode-wrap" id="mode-rows">
+    <figcaption>Tasks posted per mode, each day of the last 30 <span id="mode-read" class="readout num">&nbsp;</span></figcaption>
+    <div class="scroll-x">{{MODE_ROWS}}</div>
+  </figure>
+</section>
+
+<section class="block" aria-labelledby="a-h">
+  <div class="block-head">
+    <h2 id="a-h">Latest activity</h2>
+    <p class="legend">Newest first, as of the last build</p>
+  </div>
+  <ol id="feed" class="feed">{{FEED}}</ol>
+  <p class="note">From <code>/api/stats/activity-feed?limit=50</code>, refreshed with the rest of the page every hour. The open tab checks for a newer build every five minutes.</p>
+</section>
+
+<section class="block methods" aria-labelledby="m-h" id="methods">
+  <div class="block-head"><h2 id="m-h">Methods</h2></div>
+  <div class="two">
+    <div>
+      <h3>Where the numbers come from</h3>
+      <p>A scheduled build calls the public API at <code>https://api.taskmarket.dev</code> once an hour for <code>chainId=4217</code> (Tempo) and <code>chainId=8453</code> (Base). It made {{CALLS}} requests for this version. The browser never calls the API: the figures are written into the page and into <a href="data/manifest.json">data/</a>, where each raw answer is kept so you can check it.</p>
+      <ul class="eps">
+        <li><code>/api/market/stats</code> headline counts</li>
+        <li><code>/api/stats/breakdowns</code> tasks by status and mode</li>
+        <li><code>/api/stats/platform-time-series</code> with <code>range=7d|30d|90d</code> and <code>bucket=day</code>, and <code>range=all&amp;bucket=week</code></li>
+        <li><code>/api/stats/activity-heatmap</code> with <code>dimension=hourOfWeek</code> (all four ranges) and <code>dimension=mode</code> (30 days)</li>
+        <li><code>/api/stats/activity-feed?limit=50</code></li>
+        <li><code>/api/tasks?sort=newest&amp;limit=100</code>, every page via <code>cursor</code>, for posters per week and the per-chain counts</li>
+      </ul>
+      <p>The same figures are available from the command line: <code>taskmarket --network tempo stats --platform</code>, <code>--activity</code> and <code>--heatmap</code>.</p>
+    </div>
+    <div>
+      <h3>How to read them</h3>
+      <p id="scope-note">{{SCOPE_NOTE}}</p>
+      <p>Heat map rows are the API's day-of-week keys, 0 to 6, read as Sunday to Saturday, and its hours are UTC. Weeks start on Monday, as in the API's weekly buckets. Amounts are the API's integer units divided by 10<sup>6</sup>.</p>
+      <p>Check one yourself:</p>
+      <pre><code>curl -s 'https://api.taskmarket.dev/api/stats/platform-time-series?chainId=4217&amp;range=30d&amp;bucket=day' \
+  | jq '[.[].paidVolume | tonumber] | add / 1e6'</code></pre>
+      <p>The page is static, read-only and carries no analytics, cookies or wallet connection. Addresses are shortened and never matched to a name.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-sign">
+    <img src="img/mark-64.png" width="64" height="64" alt="" loading="lazy">
+    <a class="addr num" href="https://taskmarket.dev" rel="noopener">taskmarket.dev</a>
+  </div>
+  <p class="disclaimer">Made for a paid Taskmarket bounty. This is not an official Taskmarket product, and Taskmarket has not reviewed these figures.</p>
+  <p class="foot-links"><a href="{{REPO_URL}}" rel="noopener">Source code (MIT)</a> <a href="#methods">Methods</a> <a href="data/manifest.json">Raw data</a></p>
+</footer>
+<script type="application/json" id="tm-data">{{DATA_JSON}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

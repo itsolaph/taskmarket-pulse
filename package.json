@@ -1,0 +1,15 @@
+{
+  "name": "taskmarket-pulse",
+  "version": "1.0.0",
+  "description": "A live, read-only visualizer of the public Taskmarket API for Tempo and Base, rebuilt every hour as a static site.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs --rebuild-hourly",
+    "check": "node scripts/check.mjs"
+  }
+}
